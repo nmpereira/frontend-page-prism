@@ -1,0 +1,10 @@
+.title {
+  font-size: larger;
+}
+
+.projectForm {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  gap: 20px;
+}

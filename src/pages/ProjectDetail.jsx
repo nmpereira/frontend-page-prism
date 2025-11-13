@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
-import { getProject } from '../services/project'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { deleteProject, getProject } from '../services/project'
 import Button from '../components/Button'
 import styles from './ProjectDetail.module.css'
+import { getInspirationsByProject } from '../services/inspiration'
 
 const ProjectDetail = () => {
+  const navigate = useNavigate()
   const [project, setProject] = useState(null)
+  const [inspirations, setInpirations] = useState(null)
   const { id } = useParams()
 
   useEffect(() => {
@@ -14,10 +17,28 @@ const ProjectDetail = () => {
       setProject(projectData)
     }
     fetchProject()
+
+    const fetchInspirations = async () => {
+      const inspirationData = await getInspirationsByProject(id)
+      setInpirations(inspirationData)
+      console.log(inspirationData)
+    }
+    fetchInspirations()
   }, [id])
 
   if (!project) {
     return <div>Loading...</div>
+  }
+
+  const handleEdit = () => {
+    navigate(`/projects/edit/${id}`)
+  }
+  const handleDelete = () => {
+    deleteProject(id).then(e => navigate(`/projects`))
+  }
+
+  const handleAddInspiration = () => {
+    navigate(`/projects/new-inspiration/${id}`)
   }
 
   return (
@@ -37,12 +58,13 @@ const ProjectDetail = () => {
       </div>
       <div className={styles.section}>
         <h2 className={styles.subheading}>Inspirations</h2>
-        {project.inspirations?.length > 0 ? (
+        {inspirations && inspirations?.length > 0 ? (
           <ul className={styles.inspirationList}>
-            {project.inspirations.map((inspiration) => (
+            {inspirations.map((inspiration) => (
               <li key={inspiration.id}>
-                {inspiration.websiteMetadata.title ||
-                  inspiration.websiteMetadata.url}
+                <Link to={`/projects/inspiration/${inspiration.id}`}>
+                  {inspiration.id}
+                </Link>
               </li>
             ))}
           </ul>
@@ -50,9 +72,12 @@ const ProjectDetail = () => {
           <p>No inspirations added yet.</p>
         )}
       </div>
+      <div>
+        <Button onClick={handleAddInspiration}>Add New Inspiration</Button>
+      </div>
       <div className={styles.buttonContainer}>
-        <Button className={styles.editButton}>Edit Project</Button>
-        <Button className={styles.deleteButton}>Delete Project</Button>
+        <Button className={styles.editButton} onClick={handleEdit}>Edit Project</Button>
+        <Button className={styles.deleteButton} onClick={handleDelete}>Delete Project</Button>
       </div>
     </div>
   )

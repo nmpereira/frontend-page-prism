@@ -1,0 +1,32 @@
+.title {
+  font-size: larger;
+}
+
+.projectForm {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  gap: 20px;
+}
+
+.submitButton {
+  width: 200px;
+}
+
+.errorText {
+  color: red;
+}
+
+.imageContainer {
+  border: 2px solid gray;
+  width: 400px;
+}
+
+.projectFormContainer {
+  display: flex;
+  gap: 20px;
+}
+
+.metadataContainer {
+  width: 400px;
+}

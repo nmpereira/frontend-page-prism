@@ -1,0 +1,13 @@
+.inspirationForm {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.image {
+  width: 400px;
+}
+
+.buttons {
+  width: 200px;
+}
